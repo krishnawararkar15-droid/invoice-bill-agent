@@ -960,14 +960,11 @@
       <div class="bg-[#090909] border border-[#1e1e1e] rounded-2xl p-6 space-y-4">
         <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-800">
-              Phase 7.4 — Dispute Status Tracking & Hostility Intelligence
-            </span>
-            <h2 class="text-lg font-bold text-white mt-2">
-              Overdue Reminder Nudges & Carrier Hostility Analytics
+            <h2 class="text-lg font-bold text-white">
+              Overdue Reminder Nudges &amp; Carrier Hostility Analytics
             </h2>
-            <p class="text-xs text-neutral-400">
-              Automates follow-up nudges for sent disputes >14 days old and profiles carrier hostility scores based on approval/denial ratios and resolution latency.
+            <p class="text-xs text-neutral-400 mt-0.5">
+              Automates follow-up nudges for sent disputes and profiles carrier hostility scores from approval ratios and resolution speed.
             </p>
           </div>
         </div>
@@ -975,9 +972,9 @@
         <!-- Overdue Nudges Section -->
         <div class="border-t border-[#1c1c1c] pt-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-amber-400 font-mono flex items-center space-x-2">
-              <span>🔔 Overdue Dispute Nudges (>14 Days Sent)</span>
-              <span id="nudges-count-badge" class="px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 text-xs border border-amber-800">1 Pending</span>
+            <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
+              <span>Sent Dispute Follow-Up Nudges</span>
+              <span id="nudges-count-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-white text-xs border border-white/20">1 Pending</span>
             </h3>
           </div>
 
@@ -3779,13 +3776,13 @@ ${clientOrg}`;
 
       const nudges = [];
       (state.disputes || []).forEach(d => {
-        if (d.status === 'sent') {
+        if (d.status === 'sent' && (d.days_overdue || 0) >= 5) {
           nudges.push({
             pro: d.pro_number,
             carrier: d.carrier,
             email: d.email || "billing@carrier.com",
             sentDate: d.invoice_date || "2026-11-01",
-            daysOverdue: d.days_overdue > 0 ? d.days_overdue : 12
+            daysOverdue: d.days_overdue
           });
         }
       });
