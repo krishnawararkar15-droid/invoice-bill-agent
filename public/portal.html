@@ -3,19 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RateGuard AI — Freight Broker & Shipper Portal (/portal)</title>
+  <title>Lexa — Freight Audit Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    code, pre, .font-mono { font-family: 'Geist Mono', monospace; }
-    .tab-btn.active {
-      background: #181818;
-      color: #ffffff;
-      border-color: #333333;
+    :root {
+      --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
     }
+    body {
+      font-family: var(--font-sans);
+      background-color: #030303;
+      color: #f4f4f5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+    }
+    code, pre, .font-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Monochrome architectural backdrop for glass refraction */
+    .canvas-bg {
+      background-color: #030303;
+      background-image:
+        radial-gradient(ellipse 65% 45% at 25% 0%, rgba(255, 255, 255, 0.085), transparent),
+        radial-gradient(circle at 85% 90%, rgba(255, 255, 255, 0.045), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+      background-attachment: fixed;
+    }
+
+    /* Intense monochrome glassmorphism surfaces */
+    .glass-sidebar {
+      background: linear-gradient(180deg, rgba(16, 16, 16, 0.82) 0%, rgba(8, 8, 8, 0.92) 100%);
+      backdrop-filter: blur(36px) saturate(140%);
+      -webkit-backdrop-filter: blur(36px) saturate(140%);
+      border-right: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.068) 0%, rgba(255, 255, 255, 0.016) 100%);
+      backdrop-filter: blur(28px) saturate(150%);
+      -webkit-backdrop-filter: blur(28px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        0 20px 44px -16px rgba(0, 0, 0, 0.85);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Sidebar nav items */
+    .tab-btn {
+      color: #a1a1aa;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      font-weight: 600;
+    }
+
+    /* Enforce strict Black & White monochrome across dynamically rendered panels & modals */
+    .bg-\[\#090909\], .bg-\[\#0b0b0b\], .bg-\[\#0a0a0a\], .bg-\[\#0d0d0d\], .bg-\[\#0e0e0e\], .bg-\[\#0f0f0f\], .bg-\[\#111\], .bg-\[\#111111\], .bg-\[\#121212\], .bg-\[\#141414\] {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.014) 100%) !important;
+      backdrop-filter: blur(26px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(140%) !important;
+      border-color: rgba(255, 255, 255, 0.1) !important;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 18px 40px -14px rgba(0, 0, 0, 0.8) !important;
+    }
+    .bg-blue-600, .bg-emerald-600, .bg-emerald-500 {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+    }
+    .bg-blue-600:hover, .bg-emerald-600:hover, .bg-emerald-500:hover {
+      background-color: #e4e4e7 !important;
+    }
+    .bg-emerald-950, .bg-emerald-950\/20, .bg-blue-950, .bg-blue-950\/80, .bg-blue-950\/20, .bg-rose-950, .bg-amber-950, .bg-purple-950 {
+      background-color: rgba(255, 255, 255, 0.06) !important;
+    }
+    .border-emerald-800, .border-emerald-800\/60, .border-emerald-800\/80, .border-blue-800, .border-rose-800, .border-amber-800, .border-purple-800 {
+      border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+    .text-emerald-400, .text-emerald-300, .text-emerald-500, .text-blue-400, .text-blue-300, .text-purple-400, .text-amber-400, .text-rose-400, .text-rose-300 {
+      color: #ffffff !important;
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+
     @media print {
       body * { visibility: hidden; }
       #printable-report, #printable-report * { visibility: visible; }
@@ -23,179 +121,212 @@
     }
   </style>
 </head>
-<body class="bg-black text-neutral-100 min-h-screen flex flex-col selection:bg-neutral-800">
+<body class="canvas-bg text-neutral-100 min-h-screen flex selection:bg-white selection:text-black">
 
-  <!-- Navigation Bar -->
-  <header class="border-b border-[#1e1e1e] bg-[#050505]/95 backdrop-blur sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      
-      <!-- Brand & Organization Identity -->
-      <div class="flex items-center space-x-3">
-        <a href="/" class="w-8 h-8 rounded-lg bg-white text-black font-bold flex items-center justify-center text-sm">
-          RG
-        </a>
-        <div class="flex items-center space-x-2">
-          <span class="font-bold text-base tracking-tight text-white">RateGuard AI</span>
-          <span class="text-neutral-500">/</span>
-          <span class="text-sm font-semibold text-neutral-300">Customer Portal</span>
-        </div>
-        <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
-          Phase 5.5 Live
-        </span>
-      </div>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-40 hidden lg:hidden"></div>
 
-      <!-- Center: Inbound Email Routing Address Chip -->
-      <div class="hidden md:flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-[#0e0e0e] border border-[#222]">
-        <span class="text-[11px] text-neutral-400 font-mono">Inbound AP:</span>
-        <button onclick="copyInboundEmail()" class="font-mono text-xs text-blue-400 hover:text-blue-300 transition flex items-center space-x-1" title="Click to copy inbound address">
-          <span id="header-inbound-email">acme-imports@in.rateguard.app</span>
-          <span>📋</span>
-        </button>
-        <a href="/setup-forwarding" target="_blank" class="ml-2 text-[10px] bg-blue-950/80 hover:bg-blue-900 border border-blue-800 text-blue-300 px-2 py-0.5 rounded font-mono transition">
-          Forwarding Guide ↗
-        </a>
-      </div>
-
-      <!-- Right: User Identity, Org Switcher, Auth & Review Queue link -->
-      <div class="flex items-center space-x-3 text-xs">
-        <div class="flex items-center space-x-2">
-          <span class="text-neutral-400">Org:</span>
-          <select id="org-switcher" onchange="handleOrgSelect(this.value)" class="bg-[#111] border border-[#262626] rounded px-2 py-1 text-white font-mono text-xs focus:outline-none">
-            <option value="cust_vanguard_04">Vanguard Freight Brokerage</option>
-            <option value="cust_acme_01">Acme Imports &amp; Logistics</option>
-            <option value="cust_pacific_02">Pacific Supply Corp</option>
-            <option value="cust_apex_03">Apex Global Distribution</option>
-            <option value="__create_new__">+ Create New Account...</option>
-          </select>
-        </div>
-
-        <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded bg-[#111] border border-[#222]">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span id="user-name-display" class="font-mono text-[11px] text-neutral-300">Carrier Payables</span>
-        </div>
-
-        <a href="/login" id="auth-action-btn" onclick="handleAuthAction(event)" class="px-2.5 py-1 rounded bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition font-mono">
-          Sign In / Out
-        </a>
-
-        <a href="/internal/review" class="px-2.5 py-1 rounded bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition font-mono">
-          Review Queue ↗
-        </a>
-      </div>
-
-    </div>
-  </header>
-
-  <!-- Main View Container -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-6 space-y-6">
-
-    <!-- Top Summary Banner -->
-    <div class="bg-gradient-to-r from-[#0d0d0d] via-[#090909] to-[#0d0d0d] border border-[#1e1e1e] rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-      <div class="space-y-1">
-        <div class="flex items-center space-x-3">
-          <h1 id="org-display-name" class="text-xl sm:text-2xl font-bold tracking-tight text-white">
-            Vanguard Freight Brokerage
-          </h1>
-          <span id="org-status-badge" class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-emerald-950 text-emerald-300 border border-emerald-800">
-            Active Pilot
+  <!-- Left Navigation Sidebar -->
+  <aside id="left-sidebar" class="glass-sidebar fixed lg:sticky top-0 left-0 z-50 h-screen w-64 shrink-0 flex flex-col justify-between p-4 transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    
+    <div class="space-y-6 overflow-y-auto pr-1">
+      <!-- Brand Header -->
+      <div class="flex items-center justify-between px-2 pt-1">
+        <a href="/" class="flex items-center space-x-2.5 group">
+          <span class="w-8 h-8 rounded-lg bg-white text-black font-display font-bold flex items-center justify-center text-xs shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+            LX
           </span>
-        </div>
-        <p id="org-context-subtitle" class="text-xs text-neutral-400">
-          Freight broker carrier payables audit active · Carrier overbilling directly detected against your broker-carrier rate agreements.
-        </p>
+          <div>
+            <div class="font-display font-semibold text-sm text-white tracking-tight">Lexa</div>
+            <div class="text-[10px] text-neutral-500 uppercase tracking-widest">Audit Portal</div>
+          </div>
+        </a>
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-1.5 rounded-lg text-neutral-400 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
       </div>
 
-      <!-- Quick Actions -->
-      <div class="flex items-center space-x-2">
-        <button onclick="switchTab('invoices'); openInvoiceUploadModal();" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition text-xs flex items-center space-x-1.5 shadow-lg shadow-blue-950/40">
-          <span>📤</span>
+      <!-- Workspace / Org Switcher -->
+      <div class="px-1">
+        <label class="block text-[10px] font-medium uppercase tracking-widest text-neutral-500 mb-1.5 px-1">Workspace</label>
+        <select id="org-switcher" onchange="handleOrgSelect(this.value)" class="w-full bg-white/[0.04] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-white/30 transition cursor-pointer">
+          <option value="cust_vanguard_04">Vanguard Freight Brokerage</option>
+          <option value="cust_acme_01">Acme Imports &amp; Logistics</option>
+          <option value="cust_pacific_02">Pacific Supply Corp</option>
+          <option value="cust_apex_03">Apex Global Distribution</option>
+          <option value="__create_new__">+ Create New Account...</option>
+        </select>
+      </div>
+
+      <!-- Vertical Navigation -->
+      <nav class="space-y-1 text-[13px]">
+        <div class="text-[10px] font-medium uppercase tracking-widest text-neutral-500 px-2.5 pb-1">Audit &amp; Recovery</div>
+
+        <button onclick="switchTab('dashboard'); closeSidebarMobile();" id="tab-dashboard" class="tab-btn active w-full px-3 py-2 rounded-xl flex items-center justify-between text-left">
+          <span class="flex items-center space-x-2.5">
+            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+            <span>Overview</span>
+          </span>
+        </button>
+
+        <button onclick="switchTab('invoices'); closeSidebarMobile();" id="tab-invoices" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center justify-between text-left">
+          <span class="flex items-center space-x-2.5">
+            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Freight Bills</span>
+          </span>
+          <span id="tab-count-invoices" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">2</span>
+        </button>
+
+        <button onclick="switchTab('contracts'); closeSidebarMobile();" id="tab-contracts" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center justify-between text-left">
+          <span class="flex items-center space-x-2.5">
+            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            <span>Contracts &amp; Rates</span>
+          </span>
+          <span id="tab-count-contracts" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">2</span>
+        </button>
+
+        <button onclick="switchTab('disputes'); closeSidebarMobile();" id="tab-disputes" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center justify-between text-left">
+          <span class="flex items-center space-x-2.5">
+            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span>Dispute Tracker</span>
+          </span>
+          <span id="tab-count-disputes" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">2</span>
+        </button>
+
+        <button onclick="switchTab('creditmemos'); closeSidebarMobile();" id="tab-creditmemos" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center justify-between text-left">
+          <span class="flex items-center space-x-2.5">
+            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+            <span>Credit Memos</span>
+          </span>
+          <span id="tab-count-memos" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">1</span>
+        </button>
+
+        <div class="text-[10px] font-medium uppercase tracking-widest text-neutral-500 px-2.5 pt-4 pb-1">Reporting</div>
+
+        <button onclick="switchTab('reports'); closeSidebarMobile();" id="tab-reports" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center space-x-2.5 text-left">
+          <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span>Recovery Reports</span>
+        </button>
+
+        <button onclick="switchTab('commission'); closeSidebarMobile();" id="tab-commission" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center space-x-2.5 text-left">
+          <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          <span>Commission</span>
+        </button>
+
+        <button onclick="switchTab('analytics'); closeSidebarMobile();" id="tab-analytics" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center space-x-2.5 text-left">
+          <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Carrier Analytics</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Sidebar Footer: Intake Address & User -->
+    <div class="space-y-3 pt-4 border-t border-white/10">
+      <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+        <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-neutral-500">
+          <span>Inbound AP</span>
+          <a href="/setup-forwarding" target="_blank" class="text-neutral-300 hover:text-white transition">Guide ↗</a>
+        </div>
+        <button onclick="copyInboundEmail()" class="w-full text-left font-mono text-[11px] text-white hover:text-neutral-300 transition truncate flex items-center justify-between" title="Click to copy inbound address">
+          <span id="header-inbound-email" class="truncate">acme-imports@in.lexaintake.com</span>
+          <svg class="w-3.5 h-3.5 shrink-0 ml-1.5 text-neutral-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between px-1 text-xs">
+        <div class="flex items-center space-x-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
+          <span id="user-name-display" class="text-neutral-300 truncate text-xs font-medium">Carrier Payables</span>
+        </div>
+        <div class="flex items-center space-x-2 shrink-0">
+          <a href="/internal/review" class="text-[11px] text-neutral-400 hover:text-white transition" title="Internal Review Queue">Queue ↗</a>
+          <a href="/login" id="auth-action-btn" onclick="handleAuthAction(event)" class="text-[11px] px-2 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white transition">
+            Sign In
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Main Workspace Column -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Minimal Top Action Header -->
+    <header class="sticky top-0 z-30 border-b border-white/[0.08] bg-black/50 backdrop-blur-2xl px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center space-x-3 min-w-0">
+        <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-white/[0.05] border border-white/10 text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center space-x-2.5">
+            <h1 id="org-display-name" class="text-lg sm:text-xl font-semibold text-white truncate">
+              Vanguard Freight Brokerage
+            </h1>
+            <span id="org-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/10 text-white border border-white/20 shrink-0">
+              Active
+            </span>
+          </div>
+          <p id="org-context-subtitle" class="text-xs text-neutral-400 truncate">
+            Carrier payables audit active · Overbilling detected against broker-carrier rate agreements.
+          </p>
+        </div>
+      </div>
+
+      <!-- Clean Monochrome Quick Actions -->
+      <div class="flex items-center space-x-2 shrink-0">
+        <button onclick="switchTab('invoices'); openInvoiceUploadModal();" class="px-3.5 py-2 rounded-xl bg-white hover:bg-neutral-200 text-black font-semibold transition text-xs flex items-center space-x-1.5 shadow-[0_0_20px_rgba(255,255,255,0.12)]">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
           <span>Upload Invoices</span>
         </button>
-        <button onclick="switchTab('contracts')" class="px-3.5 py-2 rounded-xl bg-[#141414] hover:bg-[#1f1f1f] text-neutral-200 border border-[#2a2a2a] text-xs transition flex items-center space-x-1.5">
-          <span>📜</span>
+        <button onclick="switchTab('contracts')" class="hidden sm:flex px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/10 text-xs font-medium transition items-center space-x-1.5">
           <span>Add Contract</span>
         </button>
-        <button onclick="switchTab('disputes')" class="px-3.5 py-2 rounded-xl bg-[#141414] hover:bg-[#1f1f1f] text-neutral-200 border border-[#2a2a2a] text-xs transition flex items-center space-x-1.5">
-          <span>✉️</span>
+        <button onclick="switchTab('disputes')" class="hidden sm:flex px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white border border-white/10 text-xs font-medium transition items-center space-x-1.5">
           <span>Disputes</span>
         </button>
       </div>
-    </div>
+    </header>
 
-    <!-- Navigation Tabs -->
-    <div class="flex items-center space-x-2 border-b border-[#1c1c1c] pb-2 overflow-x-auto text-xs font-mono">
-      <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white transition flex items-center space-x-1.5">
-        <span>📊</span>
-        <span>Overview & Checklist</span>
-      </button>
-      <button onclick="switchTab('invoices')" id="tab-invoices" class="tab-btn px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white transition flex items-center space-x-1.5">
-        <span>📑</span>
-        <span>Freight Bills (<span id="tab-count-invoices">2</span>)</span>
-      </button>
-      <button onclick="switchTab('contracts')" id="tab-contracts" class="tab-btn px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white transition flex items-center space-x-1.5">
-        <span>📜</span>
-        <span>Contracts & Rates (<span id="tab-count-contracts">2</span>)</span>
-      </button>
-      <button onclick="switchTab('disputes')" id="tab-disputes" class="tab-btn px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white transition flex items-center space-x-1.5">
-        <span>✉️</span>
-        <span>Dispute Tracker (<span id="tab-count-disputes">2</span>)</span>
-      </button>
-      <button onclick="switchTab('creditmemos')" id="tab-creditmemos" class="tab-btn px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white transition flex items-center space-x-1.5">
-        <span>💵</span>
-        <span>Credit Memos (<span id="tab-count-memos">1</span>)</span>
-      </button>
-      <button onclick="switchTab('reports')" id="tab-reports" class="tab-btn px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white transition flex items-center space-x-1.5">
-        <span>📄</span>
-        <span>Recovery Reports</span>
-      </button>
-      <button onclick="switchTab('commission')" id="tab-commission" class="tab-btn px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white transition flex items-center space-x-1.5">
-        <span>💳</span>
-        <span>Commission Invoices</span>
-      </button>
-      <button onclick="switchTab('analytics')" id="tab-analytics" class="tab-btn px-3.5 py-2 rounded-lg border border-transparent text-neutral-400 hover:text-white transition flex items-center space-x-1.5">
-        <span>📈</span>
-        <span>Carrier Analytics & Nudges</span>
-      </button>
-    </div>
-
-
+    <!-- Main View Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-6 py-7 space-y-6">
 
     <!-- ==================================================================== -->
     <!-- TAB 1: Overview & Onboarding Checklist (Phase 5.5.1)                  -->
     <!-- ==================================================================== -->
     <div id="view-dashboard" class="space-y-6">
 
-      <!-- Executive KPI Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <!-- Executive KPI Cards (Intense Monochrome Glassmorphism) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         
-        <div class="bg-[#0b0b0b] border border-[#1e1e1e] rounded-xl p-5 relative overflow-hidden">
-          <div class="text-[11px] uppercase font-mono tracking-wider text-neutral-500">Gross Recoverable</div>
-          <div id="kpi-gross-recoverable" class="text-2xl font-bold text-emerald-400 mt-1.5">$0.00</div>
-          <div class="text-xs text-neutral-400 mt-1 flex items-center space-x-1">
-            <span>Verified claims detected</span>
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+          <div class="text-[11px] uppercase font-medium tracking-wider text-neutral-400">Gross Recoverable</div>
+          <div id="kpi-gross-recoverable" class="font-mono text-2xl font-semibold text-white mt-2">$0.00</div>
+          <div class="text-xs text-neutral-500 mt-1.5">
+            Verified claims detected
           </div>
         </div>
 
-        <div class="bg-[#0b0b0b] border border-[#1e1e1e] rounded-xl p-5 relative overflow-hidden">
-          <div id="kpi-net-label" class="text-[11px] uppercase font-mono tracking-wider text-neutral-500">Broker Net Recovery</div>
-          <div id="kpi-net-recovery" class="text-2xl font-bold text-white mt-1.5">$0.00</div>
-          <div id="kpi-net-subtitle" class="text-xs text-emerald-500 mt-1">
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+          <div id="kpi-net-label" class="text-[11px] uppercase font-medium tracking-wider text-neutral-400">Broker Net Recovery</div>
+          <div id="kpi-net-recovery" class="font-mono text-2xl font-semibold text-white mt-2">$0.00</div>
+          <div id="kpi-net-subtitle" class="text-xs text-neutral-400 mt-1.5">
             65% retained by your brokerage
           </div>
         </div>
 
-        <div class="bg-[#0b0b0b] border border-[#1e1e1e] rounded-xl p-5 relative overflow-hidden">
-          <div class="text-[11px] uppercase font-mono tracking-wider text-neutral-500">Open Disputes</div>
-          <div id="kpi-open-disputes" class="text-2xl font-bold text-blue-400 mt-1.5">0 Claims</div>
-          <div class="text-xs text-neutral-400 mt-1">
-            Drafted & dispatched
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+          <div class="text-[11px] uppercase font-medium tracking-wider text-neutral-400">Open Disputes</div>
+          <div id="kpi-open-disputes" class="font-mono text-2xl font-semibold text-white mt-2">0 Claims</div>
+          <div class="text-xs text-neutral-500 mt-1.5">
+            Drafted &amp; dispatched
           </div>
         </div>
 
-        <div class="bg-[#0b0b0b] border border-[#1e1e1e] rounded-xl p-5 relative overflow-hidden">
-          <div class="text-[11px] uppercase font-mono tracking-wider text-neutral-500">Verified Credit Memos</div>
-          <div id="kpi-verified-credits" class="text-2xl font-bold text-purple-400 mt-1.5">$0.00</div>
-          <div class="text-xs text-neutral-400 mt-1">
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
+          <div class="text-[11px] uppercase font-medium tracking-wider text-neutral-400">Verified Credit Memos</div>
+          <div id="kpi-verified-credits" class="font-mono text-2xl font-semibold text-white mt-2">$0.00</div>
+          <div class="text-xs text-neutral-500 mt-1.5">
             0 memos matched
           </div>
         </div>
@@ -464,7 +595,7 @@
             Operating Guardrail: We Draft, You Send
           </div>
           <p class="text-neutral-300 leading-relaxed">
-            RateGuard AI never communicates directly with carriers or acts as an unauthorized third party. We draft mathematically verified dispute notices citing exact contract tariffs; you dispatch them in 1 click from your accounts payable email client.
+            Lexa never communicates directly with carriers or acts as an unauthorized third party. We draft mathematically verified dispute notices citing exact contract tariffs; you dispatch them in 1 click from your accounts payable email client.
           </p>
         </div>
       </div>
@@ -659,7 +790,7 @@
         <div class="border-b border-[#222] pb-6 space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <div class="text-xs font-mono uppercase text-emerald-400 tracking-wider">RateGuard AI Audit Division</div>
+              <div class="text-xs font-mono uppercase text-emerald-400 tracking-wider">Lexa Audit Division</div>
               <h1 class="text-2xl font-bold text-white">Executive Freight Recovery Report</h1>
             </div>
             <div class="text-right text-xs font-mono text-neutral-400">
@@ -910,6 +1041,7 @@
     </div>
 
   </main>
+  </div>
 
   <!-- ==================================================================== -->
   <!-- MODAL: Overdue Reminder Nudge Modal (Gmail / Outlook / Copy)         -->
@@ -1312,8 +1444,23 @@
       if (kpiCredits) kpiCredits.innerText = `$${totalCredits.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
     }
 
-    const SUPABASE_URL = "https://ojolpdbveutbaxqmaffv.supabase.co";
-    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9qb2xwZGJ2ZXV0YmF4cW1hZmZ2Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4OTAzNzU5OSwiZXhwIjoyMTA0NjEzNTk5fQ.3mIQrpX4cxH7tuO6xZyynMuq8xCw-bm84pbxTpm790Y";
+    const SUPABASE_URL = "https://jgttjgtpnavvapwjigeo.supabase.co";
+    const SUPABASE_KEY = localStorage.getItem("rateguard_supabase_key") || "";
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById("left-sidebar");
+      const bd = document.getElementById("sidebar-backdrop");
+      if (sb) sb.classList.toggle("-translate-x-full");
+      if (bd) bd.classList.toggle("hidden");
+    }
+    function closeSidebarMobile() {
+      const sb = document.getElementById("left-sidebar");
+      const bd = document.getElementById("sidebar-backdrop");
+      if (sb && !sb.classList.contains("-translate-x-full") && window.innerWidth < 1024) {
+        sb.classList.add("-translate-x-full");
+        if (bd) bd.classList.add("hidden");
+      }
+    }
 
     async function loadLivePortalData() {
       try {
@@ -1784,7 +1931,7 @@
             state.currentOrgType = found.customer_type || (found.is_broker ? "freight_broker" : "shipper");
             applyOrgBranding(found.is_broker || found.customer_type === "freight_broker", found.name);
             const emailEl = document.getElementById("header-inbound-email");
-            if (emailEl) emailEl.innerText = `${found.slug}@in.rateguard.app`;
+            if (emailEl) emailEl.innerText = `${found.slug}@in.lexaintake.com`;
             localStorage.setItem("rateguard_org", JSON.stringify({
               id: found.id,
               name: found.name,
@@ -2771,13 +2918,13 @@ DISPUTE DETAILS:
 - Governing Tariff Rule: ${d.clause}
 
 Please issue an itemized Credit Memo referencing Invoice #${d.invoice_number} and PRO #${d.pro_number} within 30 days to:
-disputes+${state.currentOrgId}@in.rateguard.app
+disputes+${state.currentOrgId}@in.lexaintake.com
 
 Thank you,
 Accounts Payable, ${clientOrg}
 `;
 
-          const mailto = `mailto:${d.email}?cc=disputes%2B${state.currentOrgId}%40in.rateguard.app&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          const mailto = `mailto:${d.email}?cc=disputes%2B${state.currentOrgId}%40in.lexaintake.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
           return `
             <div class="bg-[#0e0e0e] border border-[#1e1e1e] rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -3442,7 +3589,7 @@ All discrepancies validated with deterministic proof against governing carrier r
     function openReminderNudgeModal(proNumber, carrier, email, sentDate, daysOverdue) {
       activeNudgeData = { proNumber, carrier, email, sentDate, daysOverdue };
       const clientOrg = state.currentOrgName || "Acme Imports & Logistics";
-      const cc = `disputes+${state.currentOrgId || 'cust_acme_01'}@in.rateguard.app`;
+      const cc = `disputes+${state.currentOrgId || 'cust_acme_01'}@in.lexaintake.com`;
 
       const carrierEl = document.getElementById("nudge-modal-carrier");
       const emailEl = document.getElementById("nudge-modal-email");
@@ -3470,7 +3617,7 @@ All discrepancies validated with deterministic proof against governing carrier r
       if (!activeNudgeData) return;
       const { proNumber, carrier, email, sentDate, daysOverdue } = activeNudgeData;
       const clientOrg = state.currentOrgName || "Acme Imports & Logistics";
-      const cc = `disputes+${state.currentOrgId || 'cust_acme_01'}@in.rateguard.app`;
+      const cc = `disputes+${state.currentOrgId || 'cust_acme_01'}@in.lexaintake.com`;
       const subject = `SECOND NOTICE / REMINDER: Unresolved Freight Billing Dispute — PRO #${proNumber} — ${clientOrg}`;
 
       const body = `To: ${carrier} Billing & Claims Department (${email})
