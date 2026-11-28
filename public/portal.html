@@ -311,7 +311,7 @@
           <div id="kpi-net-label" class="text-[11px] uppercase font-medium tracking-wider text-neutral-400">Broker Net Recovery</div>
           <div id="kpi-net-recovery" class="font-mono text-2xl font-semibold text-white mt-2">$0.00</div>
           <div id="kpi-net-subtitle" class="text-xs text-neutral-400 mt-1.5">
-            65% retained by your brokerage
+            100% retained by your brokerage
           </div>
         </div>
 
@@ -807,14 +807,14 @@
               <div class="text-xs text-neutral-400 mt-0.5">100% verified against contracts</div>
             </div>
             <div>
-              <div id="report-net-label" class="text-xs font-mono uppercase text-neutral-400">Broker Net (65%)</div>
+              <div id="report-net-label" class="text-xs font-mono uppercase text-neutral-400">Broker Net Savings (100%)</div>
               <div id="report-shipper-net" class="text-3xl font-bold text-white mt-1">$0.00</div>
-              <div id="report-net-subtitle" class="text-xs text-neutral-400 mt-0.5">Retained directly by brokerage payables</div>
+              <div id="report-net-subtitle" class="text-xs text-neutral-400 mt-0.5">100% retained directly by your brokerage</div>
             </div>
             <div>
-              <div class="text-xs font-mono uppercase text-neutral-400">Contingency Fee (35%)</div>
-              <div id="report-contingency-fee" class="text-3xl font-bold text-neutral-300 mt-1">$0.00</div>
-              <div class="text-xs text-neutral-400 mt-0.5">Invoiced upon credit memo verification</div>
+              <div class="text-xs font-mono uppercase text-neutral-400">Lexa SaaS Plan</div>
+              <div id="report-contingency-fee" class="text-2xl font-bold text-neutral-300 mt-1">30-Day Free Pilot</div>
+              <div class="text-xs text-neutral-400 mt-0.5">Then $800/mo + $2.00–$3.50/load (Growth: $1,500/mo + $2.75/load)</div>
             </div>
           </div>
         </div>
@@ -855,40 +855,39 @@
       <div class="bg-[#090909] border border-[#1e1e1e] rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800">
-            Phase 6.2 — Net-15 Stripe Billing Trigger
+            SaaS + Per-Load Billing
           </span>
           <h2 class="text-lg font-bold text-white mt-2">
-            35% Contingency Commission Invoices
+            Platform Subscription &amp; Load Metering
           </h2>
           <p class="text-xs text-neutral-400">
-            Revenue Integrity Control: Invoices are strictly generated ONLY from credit memos with <code class="text-emerald-400">verification_status='verified'</code>.
+            30-Day Free Pilot, then $800/mo + $2.00–$3.50/load (100–300 loads) or Growth $1,500/mo + $2.75/load. Clients retain 100% of recovered cash.
           </p>
         </div>
 
         <button onclick="generateCommissionInvoiceClient()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs transition flex items-center space-x-1.5 shadow-lg shadow-blue-950/40">
-          <span>⚡</span>
-          <span>Generate Monthly Commission Invoice</span>
+          <span>Generate Monthly Statement</span>
         </button>
       </div>
 
-      <!-- Commission Financial KPI Metrics -->
+      <!-- SaaS Financial KPI Metrics -->
       <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div class="bg-[#090909] border border-[#1e1e1e] rounded-xl p-4">
           <div class="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">Total Verified Credits</div>
           <div id="commission-kpi-verified-credits" class="text-xl font-bold font-mono text-emerald-400 mt-1">$0.00</div>
-          <div class="text-[10px] text-neutral-500 mt-0.5 font-mono">100% carrier credit confirmed</div>
+          <div class="text-[10px] text-neutral-500 mt-0.5 font-mono">100% retained by client</div>
         </div>
 
         <div class="bg-[#090909] border border-[#1e1e1e] rounded-xl p-4">
-          <div class="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">Contracted Rate</div>
-          <div class="text-xl font-bold font-mono text-white mt-1">35.0%</div>
-          <div class="text-[10px] text-neutral-500 mt-0.5 font-mono">Contingency audit fee</div>
+          <div class="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">Active SaaS Tier</div>
+          <div class="text-xl font-bold font-mono text-white mt-1">$800/mo</div>
+          <div class="text-[10px] text-neutral-500 mt-0.5 font-mono">+ $2.00–$3.50/load (30-day free pilot)</div>
         </div>
 
         <div class="bg-[#090909] border border-[#1e1e1e] rounded-xl p-4">
-          <div class="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">Commission Invoiced</div>
-          <div id="commission-kpi-invoiced-fee" class="text-xl font-bold font-mono text-purple-400 mt-1">$0.00</div>
-          <div class="text-[10px] text-neutral-500 mt-0.5 font-mono">Net-15 Stripe statements</div>
+          <div class="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">Growth Tier</div>
+          <div id="commission-kpi-invoiced-fee" class="text-xl font-bold font-mono text-purple-400 mt-1">$1,500/mo</div>
+          <div class="text-[10px] text-neutral-500 mt-0.5 font-mono">+ $2.75/load high-volume</div>
         </div>
 
         <div class="bg-[#090909] border border-[#1e1e1e] rounded-xl p-4">
@@ -1409,17 +1408,17 @@
 
       // KPI Card 2 — Net Recovery label and subtitle
       const kpiNetLabel = document.getElementById("kpi-net-label");
-      if (kpiNetLabel) kpiNetLabel.textContent = isBroker ? "Broker Net Recovery" : "Shipper Net Recovery";
+      if (kpiNetLabel) kpiNetLabel.textContent = isBroker ? "Broker Net Savings" : "Shipper Net Savings";
       const kpiNetSub = document.getElementById("kpi-net-subtitle");
-      if (kpiNetSub) kpiNetSub.textContent = isBroker ? "65% retained by your brokerage" : "65% client share";
+      if (kpiNetSub) kpiNetSub.textContent = isBroker ? "100% retained by your brokerage" : "100% retained by shipper";
 
       // Recovery Report net label and subtitle
       const reportNetLabel = document.getElementById("report-net-label");
-      if (reportNetLabel) reportNetLabel.textContent = isBroker ? "Broker Net (65%)" : "Shipper Net (65%)";
+      if (reportNetLabel) reportNetLabel.textContent = isBroker ? "Broker Net Savings (100%)" : "Shipper Net Savings (100%)";
       const reportNetSub = document.getElementById("report-net-subtitle");
       if (reportNetSub) reportNetSub.textContent = isBroker
-        ? "Retained directly by brokerage payables"
-        : "Retained directly by shipper AP";
+        ? "100% retained directly by brokerage payables"
+        : "100% retained directly by shipper AP";
     }
 
     function updateDashboardKPIs() {
@@ -1427,7 +1426,7 @@
       state.invoices.forEach(inv => {
         totalRecoverable += (inv.overcharge || 0);
       });
-      const shipperNet = totalRecoverable * 0.65;
+      const shipperNet = totalRecoverable;
       const openDisputesCount = state.disputes.filter(d => d.status !== 'credit_issued').length;
       let totalCredits = 0;
       state.creditMemos.forEach(m => {
@@ -1669,7 +1668,7 @@
 
               // Recalculate KPIs
               const totalRecoverable = state.invoices.reduce((sum, inv) => sum + (inv.overcharge || 0), 0);
-              const netBroker = totalRecoverable * 0.65;
+              const netBroker = totalRecoverable;
               const flagCount = state.invoices.filter(inv => inv.overcharge > 0).length;
 
               const grossEl = document.getElementById("kpi-gross-recoverable");
@@ -1992,7 +1991,7 @@
         },
         {
           title: "4. Recovery Agreement",
-          desc: "35% contingency signed",
+          desc: "SaaS + Per-Load Agreement",
           status: "signed",
           tab: "dashboard"
         },
@@ -3383,12 +3382,12 @@ ${clientOrg}`;
       }
 
       const totalOvercharge = claims.reduce((sum, c) => sum + (c.overcharge || 0), 0);
-      const shipperNet = totalOvercharge * 0.65;
-      const contingencyFee = totalOvercharge * 0.35;
+      const shipperNet = totalOvercharge;
+      const saasFee = 800 + (state.invoices.length * 2.75);
 
       overchargeEl.innerText = `$${totalOvercharge.toFixed(2)}`;
       netEl.innerText = `$${shipperNet.toFixed(2)}`;
-      feeEl.innerText = `$${contingencyFee.toFixed(2)}`;
+      feeEl.innerText = `30-Day Free Pilot`;
 
       if (claims.length === 0) {
         tbody.innerHTML = `
@@ -3422,17 +3421,16 @@ ${clientOrg}`;
       if (totalOvercharge === 0 && state.disputes && state.disputes.length > 0) {
         totalOvercharge = state.disputes.reduce((sum, d) => sum + (d.overcharge || 0), 0);
       }
-      const shipperNet = totalOvercharge * 0.65;
-      const contingencyFee = totalOvercharge * 0.35;
+      const shipperNet = totalOvercharge;
       const clientOrg = state.currentOrgName || "Acme Imports & Logistics";
 
-      const summary = `RATEGUARD AI — CFO EXECUTIVE SUMMARY
+      const summary = `LEXA — CFO EXECUTIVE SUMMARY
 Audit Period: Current Active Period
 Client: ${clientOrg}
 
 Total Recoverable Discrepancies: $${totalOvercharge.toFixed(2)}
-- Shipper Retained Net (65%): $${shipperNet.toFixed(2)}
-- Contingency Recovery Fee (35%): $${contingencyFee.toFixed(2)}
+- Client Retained Savings (100%): $${shipperNet.toFixed(2)}
+- Platform Plan: 30-Day Free Pilot (then $800/mo + $2.00-$3.50/load | Growth: $1,500/mo + $2.75/load)
 
 All discrepancies validated with deterministic proof against governing carrier rate contracts.`;
       navigator.clipboard.writeText(summary).then(() => {
@@ -3532,17 +3530,17 @@ All discrepancies validated with deterministic proof against governing carrier r
               <span class="text-emerald-400 font-bold">$${(inv.verified_credits || 0).toFixed(2)}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-neutral-400">Agreed Contingency Commission Rate:</span>
-              <span class="text-neutral-300">${(inv.rate_pct || 35.0).toFixed(1)}%</span>
+              <span class="text-neutral-400">SaaS Platform Base:</span>
+              <span class="text-neutral-300">$800.00 / mo (30-Day Free Pilot)</span>
             </div>
             <div class="border-t border-[#262626] pt-2 flex justify-between text-sm">
-              <span class="font-bold text-white">Total Commission Fee Due:</span>
+              <span class="font-bold text-white">Total Platform + Load Fee:</span>
               <span class="font-bold text-emerald-400">$${(inv.fee_amount || 0).toFixed(2)}</span>
             </div>
           </div>
 
           <div class="text-[11px] text-neutral-500 leading-relaxed font-sans">
-            Pursuant to the Master Services & Contingency Audit Agreement, this commission fee is strictly charged against realized credits issued by carriers. Payment will process via your connected Stripe billing method on ${inv.due_date || 'Net-15'}.
+            Pursuant to the Lexa SaaS + Per-Load Agreement (30-day free pilot, then $800/mo + $2.00–$3.50/load for 100–300 loads, or $1,500/mo + $2.75/load for Growth). You retain 100% of all recovered overcharges.
           </div>
         `;
       }
@@ -3556,31 +3554,26 @@ All discrepancies validated with deterministic proof against governing carrier r
     }
 
     function generateCommissionInvoiceClient() {
-      const verifiedMemos = (state.creditMemos || []).filter(m => m.status === 'verified');
-      const totalVerified = verifiedMemos.reduce((sum, m) => sum + m.amount, 0);
-      
-      if (totalVerified <= 0) {
-        alert("Revenue Control Rule: No verified credit memos found. Commission invoices are strictly generated ONLY from verified carrier credit memos.");
-        return;
-      }
+      const loadsCount = (state.invoices || []).length || 1;
+      const perLoadRate = loadsCount > 300 ? 2.75 : 2.75;
+      const baseFee = loadsCount > 300 ? 1500.0 : 800.0;
+      const fee = baseFee + (loadsCount * perLoadRate);
+      const invId = `inv_lexa_${Date.now().toString().slice(-6)}`;
 
-      const fee = totalVerified * 0.35;
-      const invId = `inv_rg_${Date.now().toString().slice(-6)}_acme`;
-      
       if (!state.commissionInvoices) state.commissionInvoices = [];
 
       state.commissionInvoices.unshift({
         id: invId,
-        period: "Sept 2026",
-        verified_credits: totalVerified,
-        rate_pct: 35.0,
+        period: "Current Billing Cycle",
+        verified_credits: loadsCount,
+        rate_pct: perLoadRate,
         fee_amount: fee,
         due_date: new Date(Date.now() + 15*86400000).toISOString().split('T')[0],
         status: "sent"
       });
 
       renderCommissionInvoices();
-      alert(`⚡ Net-15 Commission Invoice ${invId} generated for $${fee.toFixed(2)} (35% on $${totalVerified.toFixed(2)} verified credits).`);
+      alert(`Monthly SaaS Statement ${invId} generated: $${baseFee.toFixed(0)} base + ${loadsCount} loads @ $${perLoadRate.toFixed(2)}/load = $${fee.toFixed(2)} (after 30-day free pilot).`);
     }
 
     // Phase 7.4: Overdue Reminder Nudges Engine
