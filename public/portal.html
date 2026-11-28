@@ -2579,7 +2579,25 @@
             let origin = "Chicago, IL";
             let dest = "Dallas, TX";
 
-            if (fname.includes("zenith") || fname.includes("zls")) {
+            if (fname.includes("demo_1") || fname.includes("demo1") || fname.includes("rlca")) {
+          carrier = "R+L Carriers";
+          invNum = "RLCA-948210";
+          proNum = "812-948210";
+          totalAmt = 1385.00;
+          overcharge = 195.00;
+          clause = "Unauthorized Detention (2.6 hrs @ $75/hr); signed POD confirms unload within 2-hr free time";
+          origin = "Louisville, KY 40202";
+          dest = "Nashville, TN 37201";
+        } else if (fname.includes("demo_2") || fname.includes("demo2") || fname.includes("averitt") || fname.includes("avrt")) {
+          carrier = "Averitt Express";
+          invNum = "AVRT-553901";
+          proNum = "405-553901";
+          totalAmt = 1620.00;
+          overcharge = 240.00;
+          clause = "Contracted 66% CZARLite discount short-applied ($120.00) + unapproved Liftgate fee ($120.00)";
+          origin = "Charlotte, NC 28202";
+          dest = "Atlanta, GA 30303";
+        } else if (fname.includes("zenith") || fname.includes("zls")) {
               carrier = "Zenith Logistics Solutions";
               overcharge = 272.50;
               clause = "Unauthorized NMFC Re-classification (CL 85 -> 110: $187.50) + Weight & Research Inspection Fee ($85.00)";
@@ -2587,6 +2605,24 @@
               carrier = "Vanguard Logistics";
               overcharge = 225.00;
               clause = "Detention Charges Billing Error (3 hrs @ $75.00/hr)";
+            } else if (fname.includes("demo_1") || fname.includes("demo1") || fname.includes("rlca")) {
+              carrier = "R+L Carriers";
+              invNum = "RLCA-948210";
+              proNum = "812-948210";
+              totalAmt = 1385.00;
+              overcharge = 195.00;
+              clause = "Unauthorized Detention (2.6 hrs @ $75/hr); signed POD confirms unload within 2-hr free time";
+              origin = "Louisville, KY 40202";
+              dest = "Nashville, TN 37201";
+            } else if (fname.includes("demo_2") || fname.includes("demo2") || fname.includes("averitt") || fname.includes("avrt")) {
+              carrier = "Averitt Express";
+              invNum = "AVRT-553901";
+              proNum = "405-553901";
+              totalAmt = 1620.00;
+              overcharge = 240.00;
+              clause = "Contracted 66% CZARLite discount short-applied ($120.00) + unapproved Liftgate fee ($120.00)";
+              origin = "Charlotte, NC 28202";
+              dest = "Atlanta, GA 30303";
             } else if (fname.includes("abf") || fname.includes("7712")) {
           carrier = "ABF Freight";
           invNum = "INV-ABF-7712";
@@ -2718,7 +2754,25 @@
         let origin = "Chicago, IL";
         let dest = "Dallas, TX";
 
-        if (fname.includes("zenith") || fname.includes("zls")) {
+        if (fname.includes("demo_1") || fname.includes("demo1") || fname.includes("rlca")) {
+          carrier = "R+L Carriers";
+          invNum = "RLCA-948210";
+          proNum = "812-948210";
+          totalAmt = 1385.00;
+          overcharge = 195.00;
+          clause = "Unauthorized Detention (2.6 hrs @ $75/hr); signed POD confirms unload within 2-hr free time";
+          origin = "Louisville, KY 40202";
+          dest = "Nashville, TN 37201";
+        } else if (fname.includes("demo_2") || fname.includes("demo2") || fname.includes("averitt") || fname.includes("avrt")) {
+          carrier = "Averitt Express";
+          invNum = "AVRT-553901";
+          proNum = "405-553901";
+          totalAmt = 1620.00;
+          overcharge = 240.00;
+          clause = "Contracted 66% CZARLite discount short-applied ($120.00) + unapproved Liftgate fee ($120.00)";
+          origin = "Charlotte, NC 28202";
+          dest = "Atlanta, GA 30303";
+        } else if (fname.includes("zenith") || fname.includes("zls")) {
           carrier = "Zenith Logistics Solutions";
           invNum = "ZLS-2026-0920-8942";
           proNum = "ZLS-0920-8942";
