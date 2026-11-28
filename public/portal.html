@@ -12,7 +12,6 @@
     :root {
       --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
     }
     body {
       font-family: var(--font-sans);
@@ -26,8 +25,9 @@
       letter-spacing: -0.025em;
     }
     code, pre, .font-mono {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
     }
 
     /* Monochrome architectural backdrop for glass refraction */
@@ -174,7 +174,7 @@
             <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             <span>Freight Bills</span>
           </span>
-          <span id="tab-count-invoices" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">2</span>
+          <span id="tab-count-invoices" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">0</span>
         </button>
 
         <button onclick="switchTab('contracts'); closeSidebarMobile();" id="tab-contracts" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center justify-between text-left">
@@ -182,7 +182,7 @@
             <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
             <span>Contracts &amp; Rates</span>
           </span>
-          <span id="tab-count-contracts" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">2</span>
+          <span id="tab-count-contracts" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">0</span>
         </button>
 
         <button onclick="switchTab('disputes'); closeSidebarMobile();" id="tab-disputes" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center justify-between text-left">
@@ -190,7 +190,7 @@
             <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             <span>Dispute Tracker</span>
           </span>
-          <span id="tab-count-disputes" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">2</span>
+          <span id="tab-count-disputes" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">0</span>
         </button>
 
         <button onclick="switchTab('creditmemos'); closeSidebarMobile();" id="tab-creditmemos" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center justify-between text-left">
@@ -198,7 +198,7 @@
             <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
             <span>Credit Memos</span>
           </span>
-          <span id="tab-count-memos" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">1</span>
+          <span id="tab-count-memos" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-neutral-300">0</span>
         </button>
 
         <div class="text-[10px] font-medium uppercase tracking-widest text-neutral-500 px-2.5 pt-4 pb-1">Reporting</div>
