@@ -973,7 +973,7 @@
         <div class="border-t border-[#1c1c1c] pt-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
-              <span>Sent Dispute Follow-Up Nudges</span>
+              <span>Overdue Dispute Nudges</span>
               <span id="nudges-count-badge" class="px-2 py-0.5 rounded-full bg-white/10 text-white text-xs border border-white/20">1 Pending</span>
             </h3>
           </div>
@@ -1257,7 +1257,7 @@
 
         <div>
           <label class="block font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Billing Phone (Optional)</label>
-          <input type="text" id="cc-billing-phone" placeholder="800-555-0184" class="w-full bg-[#161616] border border-[#2c2c2c] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-blue-500">
+          <input type="text" id="cc-billing-phone" placeholder="312-847-2910" class="w-full bg-[#161616] border border-[#2c2c2c] rounded-lg px-3 py-2 text-white font-mono focus:outline-none focus:border-blue-500">
         </div>
 
         <div>
@@ -1450,9 +1450,9 @@
       const tcCon = document.getElementById("tab-count-contracts");
       if (tcCon) tcCon.innerText = state.contracts.length;
       const tcDisp = document.getElementById("tab-count-disputes");
-      if (tcDisp) tcDisp.innerText = state.disputes.length;
+      if (tcDisp) tcDisp.innerText = openDisputesCount;
       const tcMem = document.getElementById("tab-count-memos");
-      if (tcMem) tcMem.innerText = state.creditMemos.length;
+      if (tcMem) tcMem.innerText = verifiedCount;
     }
 
     const SUPABASE_URL = "https://dqgolmtgfxkhmrrtsogy.supabase.co";
@@ -2822,13 +2822,17 @@
 
       // Seed standard carrier contacts
       const defaultCarriers = [
-        { carrier: "SwiftPath Logistics LLC", dispute_email: "claims@swiftpath.com", billing_phone: "800-555-0184", notes: "Dedicated LTL dispute & detention desk" },
-        { carrier: "GSW Freight System, Inc.", dispute_email: "billing@gswfreight.com", billing_phone: "800-555-0142", notes: "Tariff 100-D deficit weight disputes" },
         { carrier: "ABF Freight", dispute_email: "freightbilling@abf.com", billing_phone: "800-610-5544", notes: "Requires PRO# in subject line" },
         { carrier: "XPO Logistics", dispute_email: "ltlclaims@xpo.com", billing_phone: "800-755-2728", notes: "Credit memos issued in 10 business days" },
+        { carrier: "Saia LTL Freight", dispute_email: "billingdisputes@saia.com", billing_phone: "800-765-7242", notes: "Include BOL and Rate Con for NMFC disputes" },
+        { carrier: "Estes Express", dispute_email: "rateaudit@estes-express.com", billing_phone: "866-378-3748", notes: "W&R inspection certificates required" },
+        { carrier: "Old Dominion Freight Line", dispute_email: "claims@odfl.com", billing_phone: "800-235-5569", notes: "Duplicate PRO resolution desk" },
+        { carrier: "FedEx Freight", dispute_email: "fxfe.disputes@fedex.com", billing_phone: "866-393-4585", notes: "Requires contracted CZARLite discount ref" },
         { carrier: "Roadrunner", dispute_email: "billingdisputes@rrts.com", billing_phone: "800-435-0777", notes: "Prefers invoice PDF attached" },
-        { carrier: "Vanguard Logistics", dispute_email: "accounts@vanguard-logistics.com", billing_phone: "800-555-0122", notes: "Detention & accessorial disputes" },
-        { carrier: "Zenith Logistics", dispute_email: "billing@zenith-logistics.com", billing_phone: "800-555-0133", notes: "Re-class & W&R disputes" }
+        { carrier: "SwiftPath Logistics LLC", dispute_email: "claims@swiftpath.com", billing_phone: "312-847-2910", notes: "Dedicated LTL dispute & detention desk" },
+        { carrier: "GSW Freight System, Inc.", dispute_email: "billing@gswfreight.com", billing_phone: "630-418-7734", notes: "Tariff 100-D deficit weight disputes" },
+        { carrier: "Vanguard Logistics", dispute_email: "accounts@vanguard-logistics.com", billing_phone: "214-792-6381", notes: "Detention & accessorial disputes" },
+        { carrier: "Zenith Logistics", dispute_email: "billing@zenith-logistics.com", billing_phone: "773-629-4815", notes: "Re-class & W&R disputes" }
       ];
 
       defaultCarriers.forEach(c => {
@@ -2851,7 +2855,7 @@
           carriersMap[inv.carrier.toLowerCase()] = {
             carrier: inv.carrier,
             dispute_email: `billing@${inv.carrier.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`,
-            billing_phone: "800-555-0100",
+            billing_phone: "800-482-7390",
             notes: "Auto-detected from invoice"
           };
         }
@@ -3095,7 +3099,7 @@ Accounts Payable, ${clientOrg}
       }).join('');
 
       const countEl = document.getElementById("tab-count-disputes");
-      if (countEl) countEl.innerText = state.disputes.length;
+      if (countEl) countEl.innerText = state.disputes.filter(d => d.status !== 'credit_issued').length;
     }
 
     function updateDisputeStatus(disputeId, newStatus) {
@@ -3382,7 +3386,7 @@ ${clientOrg}`;
       `).join('');
 
       const countEl = document.getElementById("tab-count-memos");
-      if (countEl) countEl.innerText = state.creditMemos.length;
+      if (countEl) countEl.innerText = state.creditMemos.filter(m => m.status === 'verified').length;
     }
 
     function handleCreditMemoSubmit(e) {
