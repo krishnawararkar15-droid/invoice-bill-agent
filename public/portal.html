@@ -2544,7 +2544,16 @@
               carrier = "Vanguard Logistics";
               overcharge = 225.00;
               clause = "Detention Charges Billing Error (3 hrs @ $75.00/hr)";
-            } else if (fname.includes("gsw") || fname.includes("ksw")) {
+            } else if (fname.includes("abf") || fname.includes("7712")) {
+          carrier = "ABF Freight";
+          invNum = "INV-ABF-7712";
+          proNum = "042-881234";
+          totalAmt = 947.50;
+          overcharge = 142.50;
+          clause = "Deficit weight bumping overcharge under Tariff Item 100-D (1,850 lbs billed vs 2,000 lbs 2M break)";
+          origin = "Chicago, IL 60607";
+          dest = "Detroit, MI 48201";
+        } else if (fname.includes("gsw") || fname.includes("ksw")) {
               carrier = "GSW Freight System, Inc.";
               overcharge = 135.25;
               clause = "Deficit weight bumping overcharge under Tariff Item 100-D";
@@ -2684,6 +2693,15 @@
           clause = "Detention Charges Billing Error (3 hrs @ $75.00/hr)";
           origin = "Phoenix, AZ";
           dest = "Dallas, TX";
+        } else if (fname.includes("abf") || fname.includes("7712")) {
+          carrier = "ABF Freight";
+          invNum = "INV-ABF-7712";
+          proNum = "042-881234";
+          totalAmt = 947.50;
+          overcharge = 142.50;
+          clause = "Deficit weight bumping overcharge under Tariff Item 100-D (1,850 lbs billed vs 2,000 lbs 2M break)";
+          origin = "Chicago, IL 60607";
+          dest = "Detroit, MI 48201";
         } else if (fname.includes("gsw") || fname.includes("ksw")) {
           carrier = "GSW Freight System, Inc.";
           invNum = "99182301";
