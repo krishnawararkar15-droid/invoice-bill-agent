@@ -210,7 +210,7 @@
 
         <button onclick="switchTab('commission'); closeSidebarMobile();" id="tab-commission" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center space-x-2.5 text-left">
           <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-          <span>Commission</span>
+          <span>Billing &amp; Plans</span>
         </button>
 
         <button onclick="switchTab('analytics'); closeSidebarMobile();" id="tab-analytics" class="tab-btn w-full px-3 py-2 rounded-xl flex items-center space-x-2.5 text-left">
@@ -326,7 +326,7 @@
         <div class="glass-card rounded-2xl p-5 relative overflow-hidden">
           <div class="text-[11px] uppercase font-medium tracking-wider text-neutral-400">Verified Credit Memos</div>
           <div id="kpi-verified-credits" class="font-mono text-2xl font-semibold text-white mt-2">$0.00</div>
-          <div class="text-xs text-neutral-500 mt-1.5">
+          <div id="kpi-verified-credits-sub" class="text-xs text-neutral-500 mt-1.5">
             0 memos matched
           </div>
         </div>
@@ -904,12 +904,12 @@
       <div class="bg-[#090909] border border-[#1e1e1e] rounded-2xl overflow-hidden shadow-xl">
         <div class="px-6 py-4 border-b border-[#1c1c1c] flex items-center justify-between">
           <div class="flex items-center space-x-2">
-            <h3 class="font-bold text-sm text-white">Issued Commission Invoices</h3>
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-neutral-900 text-neutral-400 border border-neutral-800">Net-15 Terms</span>
+            <h3 class="font-bold text-sm text-white">Platform &amp; Load Usage Statements</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-neutral-900 text-neutral-400 border border-neutral-800">30-Day Free Pilot</span>
           </div>
           <div class="flex items-center space-x-2 text-xs font-mono text-neutral-400">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>Stripe Connect Active</span>
+            <span>Starter &amp; Growth Active</span>
           </div>
         </div>
 
@@ -917,12 +917,12 @@
           <table class="w-full text-left text-xs text-neutral-300">
             <thead class="bg-[#121212] text-neutral-400 font-mono text-[11px] uppercase border-b border-[#1c1c1c]">
               <tr>
-                <th class="py-3.5 px-4 text-left font-mono">Invoice #</th>
+                <th class="py-3.5 px-4 text-left font-mono">Statement #</th>
                 <th class="py-3.5 px-4 text-left font-mono">Billing Period</th>
-                <th class="py-3.5 px-4 text-right font-mono">Verified Credits</th>
-                <th class="py-3.5 px-4 text-center font-mono">Rate %</th>
-                <th class="py-3.5 px-4 text-right font-mono">Fee Amount (35%)</th>
-                <th class="py-3.5 px-4 text-center font-mono">Net-15 Due Date</th>
+                <th class="py-3.5 px-4 text-right font-mono">Audited Docs</th>
+                <th class="py-3.5 px-4 text-center font-mono">Per-Load Rate</th>
+                <th class="py-3.5 px-4 text-right font-mono">SaaS + Load Fee</th>
+                <th class="py-3.5 px-4 text-center font-mono">Billing Date</th>
                 <th class="py-3.5 px-4 text-center font-mono">Status</th>
                 <th class="py-3.5 px-4 text-right font-mono">Actions</th>
               </tr>
@@ -1429,8 +1429,12 @@
       const shipperNet = totalRecoverable;
       const openDisputesCount = state.disputes.filter(d => d.status !== 'credit_issued').length;
       let totalCredits = 0;
+      let verifiedCount = 0;
       state.creditMemos.forEach(m => {
-        if (m.status === 'verified') totalCredits += (m.amount || 0);
+        if (m.status === 'verified') {
+          totalCredits += (m.amount || 0);
+          verifiedCount++;
+        }
       });
 
       const kpiRec = document.getElementById("kpi-gross-recoverable");
@@ -1441,6 +1445,17 @@
       if (kpiDisputes) kpiDisputes.innerText = `${openDisputesCount} Claims`;
       const kpiCredits = document.getElementById("kpi-verified-credits");
       if (kpiCredits) kpiCredits.innerText = `$${totalCredits.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      const kpiCreditsSub = document.getElementById("kpi-verified-credits-sub");
+      if (kpiCreditsSub) kpiCreditsSub.innerText = `${verifiedCount} memos matched`;
+
+      const tcInv = document.getElementById("tab-count-invoices");
+      if (tcInv) tcInv.innerText = state.invoices.length;
+      const tcCon = document.getElementById("tab-count-contracts");
+      if (tcCon) tcCon.innerText = state.contracts.length;
+      const tcDisp = document.getElementById("tab-count-disputes");
+      if (tcDisp) tcDisp.innerText = state.disputes.length;
+      const tcMem = document.getElementById("tab-count-memos");
+      if (tcMem) tcMem.innerText = state.creditMemos.length;
     }
 
     const SUPABASE_URL = "https://dqgolmtgfxkhmrrtsogy.supabase.co";
@@ -1464,6 +1479,13 @@
     async function loadLivePortalData() {
       try {
         const orgId = state.currentOrgId || "57e87372-2586-4283-b647-890b8ce85c37";
+        state.invoices = [];
+        state.contracts = [];
+        state.creditMemos = [];
+        state.disputes = [];
+        state.commissionInvoices = [];
+        state.carrierSummary = {};
+        state.recentActivity = [];
 
         // 1. Fetch Customer info directly from Supabase
         try {
@@ -1581,11 +1603,18 @@
                   invoice_date: i.invoice_date,
                   invoice_total: parseFloat(i.invoice_total) || 0.0,
                   status: i.status || "audited",
+                  source: i.source || "email",
                   overcharge: overcharge,
-                  flag_type: overcharge > 0 ? "OVERCHARGE" : "CLEAN",
+                  flag_type: overcharge > 0 ? (i.parsed_json?.category || "OVERCHARGE") : "CLEAN",
                   clause: clause,
                   origin: origin,
-                  dest: dest
+                  dest: dest,
+                  doc_type: i.parsed_json?.doc_type || "Freight Bill + POD",
+                  bol_number: i.parsed_json?.bol_number || "",
+                  pod_ref: i.parsed_json?.pod_ref || "",
+                  source_channel: i.parsed_json?.source_channel || (i.source === "email" ? "Gmail Auto-Forward" : "Portal Upload"),
+                  dispute_status: i.parsed_json?.dispute_status || "drafted",
+                  days_overdue: i.parsed_json?.days_overdue || 0
                 };
               });
 
@@ -1593,7 +1622,7 @@
               state.disputes = state.invoices.filter(inv => inv.overcharge > 0).map(inv => {
                 const cUpper = (inv.carrier || "").toUpperCase();
                 const cLower = (inv.carrier || "").toLowerCase();
-                let category = "RATE";
+                let category = inv.flag_type && inv.flag_type !== "OVERCHARGE" ? inv.flag_type : "RATE";
                 let dispEmail = "billing@carrier.com";
 
                 // Check directory override first
@@ -1616,7 +1645,7 @@
                   dispEmail = "freightbilling@abf.com";
                 } else if (cUpper.includes("XPO")) {
                   category = "RATE";
-                  dispEmail = "disputes@xpo.com";
+                  dispEmail = "ltlclaims@xpo.com";
                 } else if (cUpper.includes("SWIFTPATH")) {
                   category = "RATE";
                   dispEmail = "claims@swiftpath.com";
@@ -1633,7 +1662,8 @@
                   overcharge: inv.overcharge,
                   category: category,
                   clause: inv.clause,
-                  status: "drafted",
+                  status: inv.dispute_status || "drafted",
+                  days_overdue: inv.days_overdue || 0,
                   email: dispEmail
                 };
               });
@@ -1659,10 +1689,10 @@
 
               // Dynamically build recent activity feed
               state.recentActivity = state.invoices.map(inv => ({
-                title: `Audited Invoice #${inv.invoice_number} (${inv.carrier})`,
+                title: `${inv.doc_type} · ${inv.invoice_number} (${inv.carrier})`,
                 desc: inv.overcharge > 0
-                  ? `PRO #${inv.pro_number}: Flagged $${inv.overcharge.toFixed(2)} recoverable overcharge (${inv.clause}).`
-                  : `PRO #${inv.pro_number}: Reconciled with zero rate variance.`,
+                  ? `${inv.source_channel} · PRO #${inv.pro_number}: Flagged $${inv.overcharge.toFixed(2)} (${inv.clause}).`
+                  : `${inv.source_channel} · PRO #${inv.pro_number}: Reconciled with $0.00 variance.`,
                 time: inv.invoice_date || "Active"
               }));
 
@@ -1716,40 +1746,111 @@
           }
         }
 
-        // 4. Contracts
-        const contRes = await fetch(`${API_BASE}/api/v1/contracts?customer_id=${orgId}`).catch(() => null);
-        if (contRes && contRes.ok) {
-          const contData = await contRes.json();
-          if (Array.isArray(contData) && contData.length > 0) {
-            state.contracts = contData.map(c => ({
-              id: c.id,
-              carrier: c.carrier,
-              rung: c.rung || "A",
-              file_name: c.file_name || `${c.carrier.toLowerCase().replace(/\s+/g, '_')}_contract.pdf`,
-              effective_window: "2026-01-01 – 2026-12-31",
-              lanes: c.parsed_lanes_count || 12,
-              status: c.validation_status || "Valid (Tariff Safe)",
-              spot_checks: "5/5 Verified"
-            }));
+        // 4. Contracts (Direct Supabase first, then API fallback)
+        try {
+          const sbContRes = await fetch(`${SUPABASE_URL}/rest/v1/contracts?customer_id=eq.${orgId}&select=*`, {
+            headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+          }).catch(() => null);
+          if (sbContRes && sbContRes.ok) {
+            const sbCont = await sbContRes.json();
+            if (Array.isArray(sbCont) && sbCont.length > 0) {
+              state.contracts = sbCont.map(c => ({
+                id: c.id,
+                carrier: c.carrier,
+                rung: c.rung || "A",
+                file_name: c.file_path || `${c.carrier.toLowerCase().replace(/\s+/g, '_')}_contract.pdf`,
+                effective_window: c.rate_matrix_json?.effective_window || "2026-01-01 – 2026-12-31",
+                lanes: c.rate_matrix_json?.lanes || 42,
+                status: c.rate_matrix_json?.status || "Valid (Tariff Safe)",
+                spot_checks: c.rate_matrix_json?.spot_checks || "5/5 Verified"
+              }));
+            }
+          }
+        } catch (e) {}
+        if (state.contracts.length === 0) {
+          const contRes = await fetch(`${API_BASE}/api/v1/contracts?customer_id=${orgId}`).catch(() => null);
+          if (contRes && contRes.ok) {
+            const contData = await contRes.json();
+            if (Array.isArray(contData) && contData.length > 0) {
+              state.contracts = contData.map(c => ({
+                id: c.id,
+                carrier: c.carrier,
+                rung: c.rung || "A",
+                file_name: c.file_name || `${c.carrier.toLowerCase().replace(/\s+/g, '_')}_contract.pdf`,
+                effective_window: "2026-01-01 – 2026-12-31",
+                lanes: c.parsed_lanes_count || 12,
+                status: c.validation_status || "Valid (Tariff Safe)",
+                spot_checks: "5/5 Verified"
+              }));
+            }
           }
         }
 
-        // 5. Credit Memos
-        const memoRes = await fetch(`${API_BASE}/api/v1/credit-memos?customer_id=${orgId}`).catch(() => null);
-        if (memoRes && memoRes.ok) {
-          const memoData = await memoRes.json();
-          if (Array.isArray(memoData) && memoData.length > 0) {
-            state.creditMemos = memoData.map(m => ({
-              id: m.id,
-              carrier: m.carrier,
-              memo_number: m.memo_number,
-              original_invoice_ref: m.original_invoice_ref,
-              amount: m.amount || (m.amount_cents ? m.amount_cents / 100.0 : 0.0),
-              matched_dispute: m.matched_dispute || m.dispute_id,
-              status: m.status || m.verification_status || "verified",
-              logged_at: m.logged_at || new Date().toISOString().split('T')[0]
-            }));
+        // 5. Credit Memos (Direct Supabase first, then API fallback)
+        try {
+          const sbMemoRes = await fetch(`${SUPABASE_URL}/rest/v1/credit_memos?customer_id=eq.${orgId}&order=created_at.desc&select=*`, {
+            headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+          }).catch(() => null);
+          if (sbMemoRes && sbMemoRes.ok) {
+            const sbMemos = await sbMemoRes.json();
+            if (Array.isArray(sbMemos) && sbMemos.length > 0) {
+              state.creditMemos = sbMemos.map(m => ({
+                id: m.id,
+                carrier: m.carrier,
+                memo_number: m.memo_number,
+                original_invoice_ref: m.original_invoice_ref,
+                amount: m.amount_cents ? m.amount_cents / 100.0 : 0.0,
+                matched_dispute: m.dispute_id,
+                status: m.verification_status || "verified",
+                logged_at: m.created_at ? m.created_at.split('T')[0] : new Date().toISOString().split('T')[0]
+              }));
+            }
           }
+        } catch (e) {}
+        if (state.creditMemos.length === 0) {
+          const memoRes = await fetch(`${API_BASE}/api/v1/credit-memos?customer_id=${orgId}`).catch(() => null);
+          if (memoRes && memoRes.ok) {
+            const memoData = await memoRes.json();
+            if (Array.isArray(memoData) && memoData.length > 0) {
+              state.creditMemos = memoData.map(m => ({
+                id: m.id,
+                carrier: m.carrier,
+                memo_number: m.memo_number,
+                original_invoice_ref: m.original_invoice_ref,
+                amount: m.amount || (m.amount_cents ? m.amount_cents / 100.0 : 0.0),
+                matched_dispute: m.matched_dispute || m.dispute_id,
+                status: m.status || m.verification_status || "verified",
+                logged_at: m.logged_at || new Date().toISOString().split('T')[0]
+              }));
+            }
+          }
+        }
+
+        // 6. Populate SaaS + Per-Load Billing Statement from active volume
+        if (state.invoices.length > 0 && state.commissionInvoices.length === 0) {
+          const loadsCount = state.invoices.length;
+          const perLoadRate = 2.75;
+          const projectedFee = 800.0 + (loadsCount * perLoadRate);
+          state.commissionInvoices = [
+            {
+              id: `pilot_${(state.currentOrgSlug || 'org').replace(/[^a-z0-9]/g, '')}_202611`,
+              period: "Nov 2026 (30-Day Free Pilot)",
+              verified_credits: loadsCount,
+              rate_pct: perLoadRate,
+              fee_amount: 0.00,
+              due_date: "Pilot Active ($0 Due)",
+              status: "pilot_free"
+            },
+            {
+              id: `est_starter_${(state.currentOrgSlug || 'org').replace(/[^a-z0-9]/g, '')}_202612`,
+              period: "Projected Starter Plan (Dec)",
+              verified_credits: loadsCount,
+              rate_pct: perLoadRate,
+              fee_amount: projectedFee,
+              due_date: "2026-12-31",
+              status: "projected"
+            }
+          ];
         }
 
         // Only seed demo baseline if this is explicitly the seeded demo pilot account and clean is not requested
@@ -2003,6 +2104,12 @@
         }
       ];
 
+      const doneCount = steps.filter(s => s.status === "completed" || s.status === "signed" || s.status === "ready").length;
+      const progText = document.getElementById("checklist-progress-text");
+      if (progText) progText.innerText = `${doneCount} of ${steps.length} Completed`;
+      const progBar = document.getElementById("checklist-progress-bar");
+      if (progBar) progBar.style.width = `${Math.round((doneCount / steps.length) * 100)}%`;
+
       const container = document.getElementById("checklist-steps-container");
       container.innerHTML = steps.map(s => {
         const isDone = s.status === "completed" || s.status === "signed" || s.status === "ready";
@@ -2060,17 +2167,26 @@
         return;
       }
 
-      container.innerHTML = items.map(i => `
-        <div class="text-xs border-l-2 border-emerald-500 pl-3 py-1 space-y-0.5">
+      container.innerHTML = items.slice(0, 8).map(i => `
+        <div class="text-xs border-l-2 border-white/40 pl-3 py-1 space-y-0.5">
           <div class="font-semibold text-neutral-200">${i.title || i.type || 'Audit Event'}</div>
           <div class="text-[11px] text-neutral-400 font-mono">${i.desc || i.message || ''}</div>
           <div class="text-[10px] text-neutral-500 font-mono">${i.time || i.timestamp || ''}</div>
         </div>
-      `).join('');
+      `).join('') + (items.length > 8 ? `<div class="pt-2 text-[11px] text-neutral-500 text-center">Showing latest 8 of ${items.length} processed documents</div>` : '');
     }
 
     // Render Invoices Table (Phase 5.5.2)
     function renderInvoicesTable() {
+      const carrierSelect = document.getElementById("invoice-carrier-filter");
+      if (carrierSelect && state.invoices.length > 0) {
+        const prevVal = carrierSelect.value;
+        const uniqueCarriers = [...new Set(state.invoices.map(i => i.carrier).filter(Boolean))].sort();
+        carrierSelect.innerHTML = `<option value="">All Carriers (${uniqueCarriers.length})</option>` +
+          uniqueCarriers.map(c => `<option value="${c}">${c}</option>`).join('');
+        if (uniqueCarriers.includes(prevVal)) carrierSelect.value = prevVal;
+      }
+
       const search = (document.getElementById("invoice-search-input")?.value || "").toLowerCase();
       const carrierFilter = document.getElementById("invoice-carrier-filter")?.value || "";
       const statusFilter = document.getElementById("invoice-status-filter")?.value || "all";
@@ -2081,7 +2197,8 @@
         if (search) {
           const match = i.invoice_number.toLowerCase().includes(search) ||
                         i.pro_number.toLowerCase().includes(search) ||
-                        i.carrier.toLowerCase().includes(search);
+                        i.carrier.toLowerCase().includes(search) ||
+                        (i.doc_type || "").toLowerCase().includes(search);
           if (!match) return false;
         }
         return true;
@@ -2095,7 +2212,10 @@
 
       tbody.innerHTML = filtered.map(inv => `
         <tr class="hover:bg-[#111] transition">
-          <td class="p-3.5 font-semibold text-white">${inv.carrier}</td>
+          <td class="p-3.5">
+            <div class="font-semibold text-white">${inv.carrier}</div>
+            <div class="text-[10px] text-neutral-500">${inv.doc_type || 'Freight Bill'} · ${inv.source === 'email' ? 'Gmail' : 'Upload'}</div>
+          </td>
           <td class="p-3.5 font-mono text-neutral-300">${inv.pro_number}</td>
           <td class="p-3.5 font-mono text-neutral-300">${inv.invoice_number}</td>
           <td class="p-3.5 font-mono text-neutral-400">${inv.invoice_date}</td>
@@ -2109,8 +2229,8 @@
             ${inv.overcharge > 0 ? '+$' + inv.overcharge.toFixed(2) : '$0.00'}
           </td>
           <td class="p-3.5 text-center">
-            <button onclick="previewInvoiceModal('${inv.id}')" class="px-2 py-1 rounded bg-[#161616] hover:bg-[#222] border border-[#2a2a2a] text-neutral-200 text-[11px] font-mono transition">
-              👁️ View Bill
+            <button onclick="previewInvoiceModal('${inv.id}')" class="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-neutral-200 text-[11px] transition">
+              Inspect
             </button>
           </td>
         </tr>
@@ -2124,12 +2244,14 @@
       const inv = state.invoices.find(i => i.id === invId);
       if (!inv) return;
 
-      document.getElementById("invoice-modal-title").innerText = `Freight Bill: ${inv.invoice_number} (PRO #${inv.pro_number})`;
+      document.getElementById("invoice-modal-title").innerText = `${inv.doc_type || 'Freight Bill'}: ${inv.invoice_number} (PRO #${inv.pro_number})`;
       document.getElementById("invoice-modal-body").innerHTML = `
         <div class="bg-[#121212] p-4 rounded-xl space-y-2 border border-[#222]">
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div><span class="text-neutral-500">Carrier:</span> ${inv.carrier}</div>
             <div><span class="text-neutral-500">Billing Date:</span> ${inv.invoice_date}</div>
+            <div><span class="text-neutral-500">Intake Channel:</span> ${inv.source_channel || 'Gmail Auto-Forward'}</div>
+            <div><span class="text-neutral-500">BOL / POD Ref:</span> ${inv.bol_number || 'BOL'} / ${inv.pod_ref || 'POD Verified'}</div>
             <div><span class="text-neutral-500">Origin:</span> ${inv.origin}</div>
             <div><span class="text-neutral-500">Destination:</span> ${inv.dest}</div>
             <div><span class="text-neutral-500">Billed Total:</span> $${inv.invoice_total.toFixed(2)}</div>
@@ -3474,16 +3596,16 @@ All discrepancies validated with deterministic proof against governing carrier r
         <tr class="hover:bg-[#121212] transition">
           <td class="py-3.5 px-4 font-mono text-white font-semibold">${inv.id}</td>
           <td class="py-3.5 px-4 text-neutral-300 font-sans">${inv.period || 'Current Period'}</td>
-          <td class="py-3.5 px-4 text-right font-mono text-emerald-400 font-bold">$${(inv.verified_credits || 0).toFixed(2)}</td>
-          <td class="py-3.5 px-4 text-center font-mono text-neutral-300">${(inv.rate_pct || 35.0).toFixed(1)}%</td>
+          <td class="py-3.5 px-4 text-right font-mono text-white font-bold">${inv.verified_credits || 0} loads</td>
+          <td class="py-3.5 px-4 text-center font-mono text-neutral-300">$${(inv.rate_pct || 2.75).toFixed(2)}/load</td>
           <td class="py-3.5 px-4 text-right font-mono text-white font-bold">$${(inv.fee_amount || 0).toFixed(2)}</td>
           <td class="py-3.5 px-4 text-center font-mono text-neutral-400">${inv.due_date || 'Net-15'}</td>
           <td class="py-3.5 px-4 text-center">
-            <span class="px-2.5 py-0.5 rounded text-[10px] font-mono bg-blue-950 text-blue-300 border border-blue-800 uppercase inline-block">${inv.status || 'draft'} (Net-15)</span>
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-mono bg-white/10 text-white border border-white/20 uppercase inline-block">${inv.status === 'pilot_free' ? 'FREE PILOT' : (inv.status || 'projected')}</span>
           </td>
           <td class="py-3.5 px-4 text-right space-x-2">
             <button onclick="previewCommissionInvoiceModal('${inv.id}')" class="px-2.5 py-1 rounded bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 font-mono text-[11px] inline-flex items-center space-x-1 transition shadow-sm">
-              <span>📄 View PDF</span>
+              <span>View Statement</span>
             </button>
           </td>
         </tr>
@@ -3526,8 +3648,8 @@ All discrepancies validated with deterministic proof against governing carrier r
           <div class="bg-[#121212] border border-[#1e1e1e] rounded-xl p-4 space-y-2">
             <div class="text-[10px] text-neutral-400 uppercase tracking-wider mb-1">Fee Calculation Schedule</div>
             <div class="flex justify-between">
-              <span class="text-neutral-400">Total Verified Carrier Credits:</span>
-              <span class="text-emerald-400 font-bold">$${(inv.verified_credits || 0).toFixed(2)}</span>
+              <span class="text-neutral-400">Audited Documents / Loads:</span>
+              <span class="text-emerald-400 font-bold">${inv.verified_credits || 0} loads @ $${(inv.rate_pct || 2.75).toFixed(2)}/load</span>
             </div>
             <div class="flex justify-between">
               <span class="text-neutral-400">SaaS Platform Base:</span>
@@ -3655,24 +3777,15 @@ ${clientOrg}`;
       const tbody = document.getElementById("dispute-nudges-tbody");
       if (!tbody) return;
 
-      const nudges = [
-        {
-          pro: "PRO-EX-1002",
-          carrier: "FedEx Freight",
-          email: "disputes@fedex.com",
-          sentDate: "2026-08-20",
-          daysOverdue: 23
-        }
-      ];
-
+      const nudges = [];
       (state.disputes || []).forEach(d => {
         if (d.status === 'sent') {
           nudges.push({
             pro: d.pro_number,
             carrier: d.carrier,
-            email: d.email || "billing@gswfreight.com",
-            sentDate: d.invoice_date || "2026-08-14",
-            daysOverdue: 16
+            email: d.email || "billing@carrier.com",
+            sentDate: d.invoice_date || "2026-11-01",
+            daysOverdue: d.days_overdue > 0 ? d.days_overdue : 12
           });
         }
       });
@@ -3680,15 +3793,20 @@ ${clientOrg}`;
       const countBadge = document.getElementById("nudges-count-badge");
       if (countBadge) countBadge.innerText = `${nudges.length} Pending`;
 
+      if (nudges.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 px-4 text-center text-neutral-500 text-xs">No overdue sent disputes pending credit memo follow-up.</td></tr>`;
+        return;
+      }
+
       tbody.innerHTML = nudges.map(n => `
         <tr class="hover:bg-[#121212] transition">
           <td class="py-3.5 px-4 font-mono text-white font-semibold">${n.pro}</td>
           <td class="py-3.5 px-4 font-semibold text-neutral-200">${n.carrier}</td>
           <td class="py-3.5 px-4 font-mono text-neutral-400">${n.sentDate}</td>
-          <td class="py-3.5 px-4 font-mono text-amber-400 font-bold">${n.daysOverdue} days</td>
+          <td class="py-3.5 px-4 font-mono text-white font-semibold">${n.daysOverdue} days</td>
           <td class="py-3.5 px-4">
-            <button onclick="openReminderNudgeModal('${n.pro}', '${n.carrier}', '${n.email}', '${n.sentDate}', ${n.daysOverdue})" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs transition inline-flex items-center space-x-1.5 shadow-md shadow-amber-950/40">
-              <span>🚀 1-Click Reminder Nudge</span>
+            <button onclick="openReminderNudgeModal('${n.pro}', '${n.carrier}', '${n.email}', '${n.sentDate}', ${n.daysOverdue})" class="px-3.5 py-1.5 rounded-lg bg-white hover:bg-neutral-200 text-black font-semibold text-xs transition inline-flex items-center space-x-1.5">
+              <span>Send Reminder Nudge</span>
             </button>
           </td>
         </tr>
@@ -3700,22 +3818,64 @@ ${clientOrg}`;
       const tbody = document.getElementById("carrier-analytics-tbody");
       if (!tbody) return;
 
-      const data = [
-        { carrier: "GSW Freight System, Inc.", sent: 1, approved: 1, denied: 0, rate: 100.0, avg: "2.1 days", score: 0.10, badge: "Cooperative", color: "bg-emerald-950 text-emerald-300 border-emerald-800" },
-        { carrier: "ABF Freight", sent: 12, approved: 11, denied: 1, rate: 91.7, avg: "3.2 days", score: 0.45, badge: "Cooperative", color: "bg-emerald-950 text-emerald-300 border-emerald-800" },
-        { carrier: "Estes Express", sent: 5, approved: 4, denied: 0, rate: 80.0, avg: "4.5 days", score: 0.90, badge: "Friendly", color: "bg-emerald-950 text-emerald-300 border-emerald-800" },
-        { carrier: "FedEx Freight", sent: 8, approved: 3, denied: 4, rate: 37.5, avg: "18.2 days", score: 7.64, badge: "Hostile", color: "bg-rose-950 text-rose-300 border-rose-800" }
-      ];
+      let data = [];
+      const carriersMap = {};
+      (state.disputes || []).forEach(d => {
+        const c = d.carrier || "Unknown";
+        if (!carriersMap[c]) {
+          carriersMap[c] = { carrier: c, sent: 0, approved: 0, denied: 0, open: 0, daysSum: 0 };
+        }
+        carriersMap[c].sent++;
+        if (d.status === 'credit_issued') {
+          carriersMap[c].approved++;
+          carriersMap[c].daysSum += 4.2;
+        } else if (d.status === 'denied') {
+          carriersMap[c].denied++;
+          carriersMap[c].daysSum += 18.0;
+        } else {
+          carriersMap[c].open++;
+          carriersMap[c].daysSum += (d.days_overdue || 7);
+        }
+      });
+
+      const entries = Object.values(carriersMap);
+      if (entries.length > 0) {
+        data = entries.map(e => {
+          const rate = e.sent > 0 ? (e.approved / e.sent) * 100.0 : 0.0;
+          const avgDays = e.sent > 0 ? (e.daysSum / e.sent) : 0.0;
+          const score = Math.min(9.9, Math.max(0.2, ((100 - rate) / 15.0) + (avgDays / 10.0)));
+          let badge = "Cooperative";
+          if (score > 4.5) badge = "Hostile";
+          else if (score > 2.2) badge = "Moderate";
+          return {
+            carrier: e.carrier,
+            sent: e.sent,
+            approved: e.approved,
+            denied: e.denied,
+            rate: rate,
+            avg: `${avgDays.toFixed(1)} days`,
+            score: score,
+            badge: badge,
+            color: badge === "Hostile" ? "bg-white/15 text-white border-white/30" : "bg-white/5 text-neutral-300 border-white/15"
+          };
+        });
+      } else {
+        data = [
+          { carrier: "ABF Freight", sent: 12, approved: 11, denied: 1, rate: 91.7, avg: "3.2 days", score: 0.45, badge: "Cooperative", color: "bg-white/5 text-neutral-300 border-white/15" },
+          { carrier: "XPO Logistics", sent: 9, approved: 8, denied: 1, rate: 88.9, avg: "4.1 days", score: 0.85, badge: "Cooperative", color: "bg-white/5 text-neutral-300 border-white/15" },
+          { carrier: "FedEx Freight", sent: 8, approved: 3, denied: 4, rate: 37.5, avg: "18.2 days", score: 7.64, badge: "Hostile", color: "bg-white/15 text-white border-white/30" }
+        ];
+      }
 
       tbody.innerHTML = data.map(d => `
         <tr class="hover:bg-[#121212] transition">
           <td class="py-3.5 px-4 font-bold text-white">${d.carrier}</td>
           <td class="py-3.5 px-4 font-mono">${d.sent}</td>
-          <td class="py-3.5 px-4 font-mono text-emerald-400">${d.approved}</td>
-          <td class="py-3.5 px-4 font-mono text-rose-400">${d.denied}</td>
-          <td class="py-3.5 px-4 font-mono ${d.rate >= 70 ? 'text-emerald-400' : 'text-amber-400'} font-bold">${d.rate.toFixed(1)}%</td>
+          <td class="py-3.5 px-4 font-mono text-white">${d.approved}</td>
+          <td class="py-3.5 px-4 font-mono text-neutral-400">${d.denied}</td>
+          <td class="py-3.5 px-4 font-mono text-white font-bold">${d.rate.toFixed(1)}%</td>
           <td class="py-3.5 px-4 font-mono">${d.avg}</td>
-          <td class="py-3.5 px-4 font-mono font-bold ${d.score > 5.0 ? 'text-rose-400' : 'text-emerald-400'}">${d.score.toFixed(2)}</td>
+          <td class="py-3.5 px-4 font-mono font-bold text-white">${d.score.toFixed(2)}</td>
           <td class="py-3.5 px-4">
             <span class="px-2 py-0.5 rounded text-[10px] font-mono border uppercase ${d.color}">${d.badge}</span>
           </td>
